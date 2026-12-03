@@ -1,0 +1,21 @@
+name: "CLA Assistant"
+on:
+  workflow_call:
+
+jobs:
+  CLAAssistant:
+    runs-on: ubuntu-latest
+    steps:
+      - name: "CLA Assistant"
+        if: (github.event.comment.body == 'recheck' || github.event.comment.body == 'I have read the Contributor Licence Agreement (CLA) Document and I hereby sign the CLA') || github.event_name == 'pull_request_target'
+        # v2.6.2
+        uses: DataDog/contributor-assistant-github-action@627250dcdab9def82b7078665b588f5bfc6015b4
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        with:
+          path-to-signatures: 'contributor-signatures/v1/cla.json'
+          path-to-document: 'https://github.com/m-creations/licensing/blob/main/CONTRIBUTOR_LICENCE_AGREEMENT.md'
+          # must exist and be unprotected, in the calling repository
+          branch: 'contributor-signatures'
+          allowlist: dependabot[bot],m-creations-bot
+          custom-pr-sign-comment: 'I have read the Contributor Licence Agreement (CLA) Document and I hereby sign the CLA.'
